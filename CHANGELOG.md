@@ -1,4 +1,17 @@
-## Unreleased
+## 2.1.0
+
+### Changed
+
+* **Migrated from `flutter/material.dart` to [`material_ui`](https://pub.dev/packages/material_ui).** Flutter 3.50 deprecates the old library. The public API is unchanged.
+* **Minimum versions are now Flutter 3.44.0 and Dart 3.12.0** (were 3.41.0 and 3.11.0), as required by `material_ui` 1.0.0.
+
+### Fixed
+
+* **The scanned-items list opens under either kind of `MaterialApp`**, from `material_ui` or from `flutter/material.dart`, in both the batch and POS screens. It used `showModalBottomSheet`, which throws "No MaterialLocalizations found" when the host app is on the other library; 2.0.0 failed this way in apps already on `material_ui`. The sheet now has its own route, with the same look, sizes, animation and ways to close it.
+
+### Known limitation
+
+* In an app still on `flutter/material.dart`, a `SnackBar` shown **while a scanner is open** now appears behind it, because the old `ScaffoldMessenger` cannot see the scanner's new `Scaffold`. Moving the app to `material_ui` fixes it. See the README's *Material library* section.
 
 ### Docs & tests
 
@@ -6,6 +19,7 @@
   `example/integration_test/image_scan_test.dart` runs 20 on-device assertions covering every image through both methods, `allowedFormats` filtering, the JSON payload round-trip, a missing file, and concurrent calls. Run it with `flutter test integration_test -d <deviceId>` from `example/` (Android or a physical iOS device; the native decoders do not exist on the host VM, and the iOS Simulator cannot analyze image files).
   All 20 pass on Android and on a physical iPhone. Apple's Vision framework, used as a second decoder on macOS, returns the same values for every image. No change to the library code was needed.
 * The images moved from an untracked top-level `assets/` into `example/`, so they are never part of the published package.
+* Widget tests open and close the scanned-items list in both screens under both kinds of `MaterialApp`.
 
 ## 2.0.0
 

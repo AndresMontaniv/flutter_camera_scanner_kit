@@ -19,7 +19,7 @@
 /// via `Navigator.push` and manage the camera hardware lifecycle automatically.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '_constants.dart';
 import 'prebuilt_screens/pos_barcode_scanner_screen.dart';

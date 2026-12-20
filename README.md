@@ -29,8 +29,22 @@ Add `camera_scanner_kit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  camera_scanner_kit: ^2.0.0
+  camera_scanner_kit: ^2.1.0
 ```
+
+Requires **Flutter 3.44.0** (Dart 3.12.0) or newer.
+
+### Material library
+
+The package is built on [`material_ui`](https://pub.dev/packages/material_ui), the
+replacement for the deprecated `package:flutter/material.dart`. Your app can use
+either one: the scanners, the POS screen and the scanned-items list work under both
+kinds of `MaterialApp`, with nothing to configure.
+
+One limitation if your app is still on `flutter/material.dart`: a `SnackBar` you show
+**while a scanner is open** (from `onScan`, for example) appears behind it, because the
+old `ScaffoldMessenger` cannot see the scanner's `Scaffold`. Show it after the scanner
+closes, or move your app to `material_ui`.
 
 ### Platform Setup
 

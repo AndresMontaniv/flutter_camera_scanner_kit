@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart'
     show
         MobileScannerController,
@@ -17,6 +17,7 @@ import '../mobile_scanner_interop.dart';
 import '../scanner_barcode_format.dart';
 import '../scanner_lens_type.dart';
 import '../widgets/action_button.dart';
+import '../widgets/scan_list_sheet.dart';
 import '../widgets/scanner_overlay.dart';
 import '../widgets/scanner_view.dart';
 

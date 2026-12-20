@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:camera_scanner_kit/camera_scanner_kit.dart';
 
 import 'inline_scanner_example.dart';
