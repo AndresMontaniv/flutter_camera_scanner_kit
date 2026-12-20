@@ -1,6 +1,6 @@
 name: camera_scanner_kit
 description: A production-grade Flutter UI toolkit for high-speed barcode scanning, featuring native haptics, zero-latency audio, and inline routing.
-version: 2.0.0
+version: 2.1.0
 repository: https://github.com/AndresMontaniv/flutter_camera_scanner_kit
 topics:
   - scanner
@@ -10,12 +10,13 @@ topics:
   - qr
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
   mobile_scanner: ^7.4.2
   native_haptics_and_audio: ^2.0.0
 

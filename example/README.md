@@ -13,9 +13,8 @@ real camera.
   `slim`, `tall` and `square`, which is the quickest way to see how each one
   resolves on a given screen size.
 - **Format filtering** — `ScannerBarcodeFormat` lists are passed straight
-  through. Note that `pubspec.yaml` here depends on nothing but
-  `camera_scanner_kit`, which is the point: restricting formats needs no
-  `mobile_scanner` dependency.
+  through. Note that `pubspec.yaml` here does not list `mobile_scanner`, which is
+  the point: restricting formats needs no extra dependency.
 - **Inline mode** — `inline_scanner_example.dart` embeds a `BarcodeScannerView`
   in an ordinary page and drives it with an external controller.
 

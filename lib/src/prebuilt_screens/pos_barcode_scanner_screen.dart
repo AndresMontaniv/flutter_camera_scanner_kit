@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../scanner_barcode_format.dart';
 import '../scanner_lens_type.dart';
 import '../scanner_screen/scanner_screen.dart';
 import '../widgets/action_button.dart';
+import '../widgets/scan_list_sheet.dart';
 import '../widgets/scanner_overlay.dart';
 // Imported for the shared scan-window geometry. Neither `scanner_view.dart`
 // (beyond `BarcodeWindowShape`) nor `pos_window_geometry.dart` is exported from
@@ -238,111 +239,85 @@ class _PosBarcodeScannerScreenState extends State<PosBarcodeScannerScreen>
   }
 
   void _onShowScanListPressed() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        return Theme(
-          data: ThemeData(
-            useMaterial3: true,
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-          ),
-          child: DraggableScrollableSheet(
-            initialChildSize: 0.5,
-            minChildSize: 0.3,
-            maxChildSize: 0.9,
-            expand: false,
-            builder: (context, scrollController) {
-              return Material(
-                color: Colors.white,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    showScanListSheet(
+      context,
+      builder: (context, scrollController) => ValueListenableBuilder<int>(
+        valueListenable: totalItemsNotifier,
+        builder: (context, totalLength, _) {
+          final list = scannedBarcodes.entries.toList();
+          return Column(
+            children: [
+              // Header
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Scanned Barcodes ($totalLength)',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(
+                        Icons.close,
+                        color: Colors.black54,
+                      ),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: ValueListenableBuilder<int>(
-                  valueListenable: totalItemsNotifier,
-                  builder: (context, totalLength, _) {
-                    final list = scannedBarcodes.entries.toList();
-                    return Column(
-                      children: [
-                        // Header
-                        Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Scanned Barcodes ($totalLength)',
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.close,
-                                  color: Colors.black54,
-                                ),
-                                onPressed: () => Navigator.of(ctx).pop(),
-                              ),
-                            ],
+              ),
+              const Divider(height: 1),
+
+              // Empty State (Just in case)
+              if (list.isEmpty)
+                const Expanded(
+                  child: Center(
+                    child: Text(
+                      'No items scanned yet.',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ),
+                )
+              // Scrollable List
+              else
+                Expanded(
+                  child: ListView.separated(
+                    controller: scrollController,
+                    itemCount: scannedBarcodes.length,
+                    separatorBuilder: (_, _) => const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final item = list[index];
+                      final qty = item.value;
+                      final barcode = item.key;
+                      return ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: Colors.blue.shade100,
+                          foregroundColor: Colors.blue.shade900,
+                          child: Text('$qty x'),
+                        ),
+                        title: Text(
+                          barcode,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const Divider(height: 1),
-
-                        // Empty State (Just in case)
-                        if (list.isEmpty)
-                          const Expanded(
-                            child: Center(
-                              child: Text(
-                                'No items scanned yet.',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black54,
-                                ),
-                              ),
-                            ),
-                          )
-                        // Scrollable List
-                        else
-                          Expanded(
-                            child: ListView.separated(
-                              controller: scrollController,
-                              itemCount: scannedBarcodes.length,
-                              separatorBuilder: (_, _) =>
-                                  const Divider(height: 1),
-                              itemBuilder: (context, index) {
-                                final item = list[index];
-                                final qty = item.value;
-                                final barcode = item.key;
-                                return ListTile(
-                                  leading: CircleAvatar(
-                                    backgroundColor: Colors.blue.shade100,
-                                    foregroundColor: Colors.blue.shade900,
-                                    child: Text('$qty x'),
-                                  ),
-                                  title: Text(
-                                    barcode,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                      ],
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              );
-            },
-          ),
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 

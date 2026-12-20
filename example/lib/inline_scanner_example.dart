@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart' show CupertinoTextField;
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTextField;
 import 'package:camera_scanner_kit/camera_scanner_kit.dart';
 
 class InlineScannerExample extends StatefulWidget {
